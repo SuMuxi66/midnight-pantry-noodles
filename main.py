@@ -1,24 +1,16 @@
-"""Emit one midnight pantry recipe card."""
+import os
 
-from pathlib import Path
+ENTRY = """MIDNIGHT CHILI-CRISP PEANUT NOODLES (10 minutes, 1 bowl)
+Ingredients: 100 g any dry noodles, 2 tbsp peanut butter, 1 tbsp soy sauce, 2 tsp black or rice vinegar, 1 tsp sugar, 1-2 tsp chili crisp, 1 small garlic clove grated (or 1/2 tsp powder), 60 ml hot noodle water, cucumber or spring onion if you have it.
+Ratio to remember: 2 peanut : 1 soy : 2/3 vinegar : 1/3 sugar.
+Method:
+1. Noodles into boiling water; cook 1 minute shy of the packet time.
+2. While they cook, whisk everything else except the water in your eating bowl - it will look stiff and wrong.
+3. Add 60 ml starchy noodle water a splash at a time, whisking until it turns glossy and pourable.
+4. Drain noodles, do not rinse, drop straight in and toss 30 seconds until every strand is coated.
+5. Top with cucumber or a jammy egg if you have one; taste before salting.
+Pro tip: too thick? One spoon of noodle water, not oil - starch brings back the silk."""
 
-TEXT = """2 A.M. SOY-BUTTER EGG NOODLES — serves 1, 8 minutes
-Ingredients: 90g dry noodles or spaghetti, 1 egg, 15g butter, 10g soy sauce, 5g sugar, 5g vinegar or lemon, 2g chilli flakes, 1 garlic clove (or 1g powder), 30g frozen peas or sweetcorn, black pepper.
-Ratio to remember: soy : sugar : acid = 2 : 1 : 1, butter equal to all three.
-1. Boil noodles in well-salted water; add peas for the last 60 seconds. Save 120g pasta water, drain early while still firm.
-2. In the hot pan melt butter, fry garlic and chilli 30 seconds, then soy, sugar and vinegar until glossy.
-3. Noodles in with 60g pasta water; toss hard 60 seconds so the starch turns it to sauce.
-4. Off heat, stir in the beaten egg a little at a time for a silky coat, loosening with more water if needed.
-Pro tip: egg off the heat is the whole trick — on the heat you get scramble, off it you get midnight carbonara."""
-
-
-def main() -> None:
-    assert 600 <= len(TEXT) <= 950
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(TEXT + "\n", encoding="utf-8")
-    destination.chmod(0o644)
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(ENTRY)
